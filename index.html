@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <title>Viral Trend Blueprint — ASMR Slicing Videos</title>
+  <meta name="description" content="A premium, interactive Trend Blueprint web app by The AI Creator Academy." />
+  <meta name="author" content="The AI Creator Academy" />
+  <meta property="og:title" content="Viral Trend Blueprint — ASMR Slicing Videos" />
+  <meta property="og:description" content="A complete strategic system for creating satisfaction-driven, AI-generated slicing videos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/example1.png?raw=true" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #ffffff;
+      --muted: #cfcfcf;
+      --card: #111111;
+      --card-2: #151515;
+      --blue: #4A90E2;
+      --blue-2: #3f7fc7;
+      --border: #262626;
+      --glow: 0 0 0px rgba(74,144,226,0), 0 0 0px rgba(74,144,226,0);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji';
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      padding: 24px 0 120px;
+    }
+
+    /* Sticky progress bar */
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.85), rgba(10,10,10,0.6));
+      backdrop-filter: saturate(1.2) blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0 8px;
+      display: none; /* becomes flex after start */
+    }
+    .progress-inner {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #1c1c1c;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px #181818;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), #7ab5ff);
+      transition: width 480ms cubic-bezier(.2,.7,.1,1);
+    }
+    .progress-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+
+    /* Welcome Screen */
+    .welcome {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 64px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    .welcome .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .12;
+      filter: saturate(0.9) contrast(1.1) brightness(.9);
+      pointer-events: none;
+    }
+    .welcome-mask {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1200px 600px at 50% 20%, rgba(74,144,226,.16), transparent 60%),
+                  radial-gradient(600px 400px at 90% 90%, rgba(74,144,226,.08), transparent 60%);
+      pointer-events: none;
+    }
+    .welcome-card {
+      width: min(1100px, 92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: min(5vw, 48px);
+      backdrop-filter: saturate(1.2) blur(4px);
+      box-shadow: 0 30px 60px rgba(0,0,0,.35);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn .7s ease-out both;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 42px);
+      line-height: 1.15;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: clamp(14px, 1.8vw, 18px);
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .welcome-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn {
+      --padx: 18px;
+      --pady: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: var(--pady) var(--padx);
+      border-radius: 12px;
+      background: var(--blue);
+      color: #071524;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      box-shadow: var(--glow);
+      will-change: transform, box-shadow;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--blue-2);
+      box-shadow: 0 12px 28px rgba(74,144,226,.22), 0 2px 6px rgba(74,144,226,.18);
+    }
+    
+    /* Custom Video Controls */
+    .media {
+        position: relative;
+    }
+    .video-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 14px;
+        background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3), transparent);
+        border-bottom-left-radius: 14px;
+        border-bottom-right-radius: 14px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+    .media:hover .video-controls, .media.video-active .video-controls {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .control-btn {
+        background: transparent;
+        border: none;
+        padding: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(30,30,30,0.6);
+        backdrop-filter: blur(4px);
+    }
+    .control-btn:hover {
+        background: rgba(50,50,50,0.8);
+    }
+    .control-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: white;
+    }
+    .progress-bar-container {
+        flex: 1;
+        height: 5px;
+        background: rgba(255,255,255,0.25);
+        border-radius: 99px;
+        overflow: hidden;
+        cursor: pointer;
+    }
+    .video-progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--blue);
+        border-radius: 99px;
+        pointer-events: none;
+    }
+
+    /* Pages + layout */
+    .pages { display: none; }
+    .page {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeIn .5s ease-out forwards;
+      padding-top: 10px;
+    }
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #111111, #0e0e0e);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(16px, 2.4vw, 28px);
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+    .grid.cols-2 { grid-template-columns: 1fr; }
+    @media (min-width: 980px) {
+      .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    h2 {
+      font-size: clamp(22px, 3.2vw, 30px);
+      line-height: 1.22;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: clamp(18px, 2.2vw, 22px);
+      margin: 24px 0 8px;
+    }
+    p { margin: 10px 0 12px; color: #eaeaea; }
+    ul, ol { margin: 8px 0 12px 20px; padding-left: 20px; color: #ededed; }
+    li { margin: 6px 0; }
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .media {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0c0c0c;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .media img, .media video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .media video {
+      background: #000;
+      outline: none;
+    }
+
+    .callout {
+      border: 1px solid var(--border);
+      background: #0e0e0e;
+      border-left: 3px solid var(--blue);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 16px 0;
+      color: #e8e8e8;
+    }
+    .callout .label {
+      font-weight: 700;
+      color: #9ac8ff;
+      letter-spacing: .02em;
+    }
+     .action-step {
+      border: 1px dashed #334a62;
+      background: rgba(74, 144, 226, 0.05);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 20px 0;
+    }
+    .action-step .label {
+        font-weight: 700;
+        color: #8ec0ff;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        font-size: 12px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    /* Prompt boxes */
+    .prompt-box {
+      position: relative;
+      background: #0e0f12;
+      border: 1px solid #1f2a36;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #1f2a36;
+      background: linear-gradient(180deg, rgba(74,144,226,0.08), rgba(74,144,226,0.06));
+    }
+    .prompt-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #a3d0ff;
+    }
+    .prompt-body {
+      padding: 14px;
+      overflow-x: auto;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e8f1ff;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .copy-btn {
+      border: 1px solid rgba(74, 144, 226, 0.4);
+      background: rgba(74, 144, 226, 0.15);
+      color: #cce1ff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(74, 144, 226, 0.25);
+      border-color: rgba(74, 144, 226, 0.6);
+    }
+    
+    /* Nav controls */
+    .nav-rail {
+      position: sticky;
+      bottom: 0;
+      inset-inline: 0;
+      background: linear-gradient(to top, rgba(10,10,10,1), rgba(10,10,10,0.85));
+      padding: 18px 0 22px;
+      border-top: 1px solid var(--border);
+      z-index: 999;
+      display: none; /* becomes flex after start */
+    }
+    .nav-inner {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; }
+    .pager {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .btn[disabled] {
+      opacity: .4;
+      pointer-events: none;
+      filter: grayscale(0.5);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome -->
+  <section class="welcome" id="welcome">
+    <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="auto" src="https://github.com/Klaavoklis/asmrslicing-course-assets/raw/refs/heads/main/introvideo.mp4"></video>
+    <div class="welcome-mask" aria-hidden="true"></div>
+
+    <div class="welcome-card">
+      <div class="eyebrow">The AI Creator Academy</div>
+      <h1>Trend Blueprint: ASMR Slicing Videos</h1>
+      <div class="subtitle">A complete strategic system for creating satisfaction-driven, AI-generated slicing videos that dominate short-form feeds.</div>
+
+      <div class="media" style="margin:14px 0 28px; border-radius: 16px;" data-video-player>
+        <video id="mainVideo" loop playsinline preload="auto" src="https://github.com/Klaavoklis/asmrslicing-course-assets/raw/refs/heads/main/introvideo.mp4"></video>
+        <div class="video-controls">
+            <button class="control-btn" data-play-pause aria-label="Play/Pause"></button>
+            <div class="progress-bar-container" data-progress-bar>
+                <div class="video-progress-fill" data-progress-fill></div>
+            </div>
+            <button class="control-btn" data-mute aria-label="Mute/Unmute"></button>
+        </div>
+      </div>
+
+      <div class="welcome-actions">
+        <button class="btn" id="startBtn" aria-label="Begin Blueprint">▶ Begin Blueprint</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <div class="progress-wrap" id="progressWrap" role="region" aria-label="Blueprint progress">
+    <div class="progress-inner">
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressText">0%</div>
+    </div>
+  </div>
+
+  <!-- Pages -->
+  <main class="pages" id="pages" aria-live="polite">
+    <div class="container">
+
+      <!-- PAGE 1: Overview: The Core Mechanism -->
+      <section class="page" data-title="Overview: The Core Mechanism">
+          <div class="card reveal">
+              <h2>1. Overview: The Core Mechanism</h2>
+              <h3>The Simple Act That Rewires Attention</h3>
+              <p>The ASMR slicing format operates on a foundation so simple it feels accidental: a clean, deliberate slice. Yet that single action hijacks three of the brain's most powerful reflexes: curiosity, sensory anticipation, and resolution.</p>
+              <p>At its surface, the content looks trivial: a knife cutting through an object. Beneath it lies a layered psychological trap engineered for maximum retention. Each video opens with a quiet visual tension: something is about to be divided. The viewer's mind registers the ordinary object, a fruit, a can, a crystal, even a digital artifact, and instantly predicts what should happen next.</p>
+              <p>Then the impossible appears. A can slices open to reveal honeycomb. A rubber duck splits into molten glass. A strawberry exposes metallic gears. The brain's predictive model collapses, forcing full cognitive engagement. The result is involuntary watch time, not because the viewer chooses to stay, but because the brain refuses to look away until the new pattern resolves.</p>
+              <div class="media reveal"><img alt="Example of ASMR slicing" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/example1.png?raw=true" /></div>
+
+              <h3>The Three-Part Hook Formula</h3>
+              <p>Every ASMR slicing video relies on a repeating triad, a structure that can be observed across the most successful clips.</p>
+              <ol>
+                  <li><strong>Pattern Interrupt:</strong> Something ordinary is placed in an unnatural context. A knife over a planet. Slicing open a Minecraft block. Cutting a surreal glowing cube. This visual contradiction signals the viewer that reality is being bent. Attention spikes.</li>
+                  <li><strong>Curiosity Gap:</strong> Once the setup is in place, the human mind demands closure. The question becomes non-optional: <em>What's inside?</em> The deeper the contrast between expectation and possibility, the stronger the pull. This is why surreal or absurd objects outperform realistic ones.</li>
+                  <li><strong>Sensory Reward:</strong> When the cut finally happens, satisfaction hits. The brain receives both a visual and auditory reward—clean motion, clean sound, clean symmetry. The sensory cortex interprets it as "completion." This is the moment of retention payoff and emotional imprinting.</li>
+              </ol>
+              <div class="media reveal"><img alt="Another ASMR slicing example" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/example2.png?raw=true" /></div>
+              <div class="callout reveal">Insight: When executed correctly, these three steps form a closed viral loop. Curiosity drives watch time → Reward drives repeat plays → Comments and guesses drive engagement → The algorithm amplifies distribution.</div>
+
+              <h3>Why This Format Dominates Al Video Creation</h3>
+              <p>This system was born in physical ASMR and "oddly satisfying" trends but evolved through Al tools that removed production limits. Traditional creators needed props, lighting, and setups. Al creators only need text prompts and sound layers. That shift created an asymmetry of power: infinite scalability with zero cost. The quality of your idea, not your camera, now defines success.</p>
+              <p>This makes ASMR slicing videos a perfect storm of:</p>
+              <ul>
+                  <li><strong>High attention density:</strong> Every frame carries purpose.</li>
+                  <li><strong>Universal comprehension:</strong> No dialogue, no translation required.</li>
+                  <li><strong>Low creative fatigue:</strong> Infinite permutations from one action.</li>
+              </ul>
+              <p>Each new slice is a new experiment in human curiosity.</p>
+              
+              <h3>Efficiency as the Viral Multiplier</h3>
+              <p>Unlike trends that rely on personality, humor, or niche culture, the ASMR slicing format scales mechanically. Once the structure is understood, it becomes a template, not an idea, but a system.</p>
+              <ul>
+                  <li>No actors.</li>
+                  <li>No scripting.</li>
+                  <li>No camera work.</li>
+                  <li>No dialogue.</li>
+                  <li>Only prompt engineering.</li>
+              </ul>
+              <p>That efficiency is why this trend cycles endlessly across TikTok, YouTube Shorts, and Reels. It thrives because it is frictionless—low effort to create, high reward to consume. A single prompt can generate dozens of variants. Each variant can be posted across platforms and recycled into compilations.</p>
+              <div class="media reveal"><img alt="ASMR slicing example 3" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/example3.png?raw=true" /></div>
+              <div class="callout reveal">Insight: What the audience experiences as "art" is, operationally, a machine for harvesting watch time. And in the creator economy, attention is currency.</div>
+              
+              <h3>The Blueprint in One Line</h3>
+              <p>Every ASMR slicing video, no matter how complex, reduces to one operational command: <strong>"Create tension, sustain curiosity, and deliver sensory reward."</strong></p>
+              <p>The simpler the setup, the stronger the effect. The more absurd the subject, the wider the reach. The higher the fidelity of the slice and sound, the longer the replay chain. The viral loop closes where it began, with a knife, an object, and the promise of satisfaction.</p>
+          </div>
+      </section>
+      
+      <!-- PAGE 2: Viral Breakdown: Why It Works -->
+      <section class="page" data-title="Viral Breakdown: Why It Works">
+          <div class="card reveal">
+              <h2>2. Viral Breakdown: Why It Works</h2>
+              <h3>2.1 Hook Type, Curiosity and Absurdity</h3>
+              <p>At its core, the ASMR slicing video is not built on storytelling. It's built on interruption. The initial frame violates normal expectation: a knife hovering over a lightbulb, a globe, or a glowing fruit. The viewer's brain runs a split-second diagnostic: <em>This shouldn't be possible.</em> That confusion is the hook.</p>
+              <p>Humans are hard-wired to close uncertainty gaps. The sight of something familiar being treated in an unfamiliar way activates the anterior cingulate cortex, the same region responsible for curiosity. Once triggered, the viewer must resolve the anomaly. The only way to do that is to watch the slice.</p>
+              <div class="callout reveal">Insight: Every frame before the cut is bait. Every frame after the cut is reward. The closer those two points are, the higher the retention.</div>
+
+              <h3>2.2 Emotional Triggers, Satisfaction and Awe</h3>
+              <p>When the object finally opens, two emotional currents fire simultaneously:</p>
+              <ol>
+                  <li><strong>Satisfaction.</strong> The symmetry of the slice, the smooth texture, and the precise ASMR sound complete the "pattern-completion" circuit in the brain. This is the same micro-reward loop exploited by fidget toys, slot machines, and scroll feeds.</li>
+                  <li><strong>Awe.</strong> The surreal interior—lava inside fruit, clouds inside stone—triggers a secondary release: surprise. Awe extends dwell time and amplifies the urge to share. People share what astonishes them, not what informs them.</li>
+              </ol>
+              <p>Combine both and you create repeat consumption. The viewer doesn't just enjoy it, they rewatch it to <em>feel</em> it again.</p>
+              <div class="callout reveal">Insight: Pleasure + Surprise = Memory imprint. That imprint fuels algorithmic reinforcement.</div>
+              <div class="media reveal"><img alt="Viral breakdown chart" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/viral1.png?raw=true" /></div>
+              
+              <h3>2.3 Algorithmic Edge, Built for Retention Loops</h3>
+              <p>Short-form algorithms reward completion rate first, then engagement velocity. The ASMR slicing structure satisfies both:</p>
+              <ul>
+                  <li><strong>Extreme Watch Time:</strong> Viewers must stay until the reveal. The payoff exists at the end, forcing full completion.</li>
+                  <li><strong>Loop Rate:</strong> Many clips loop seamlessly. The end mirrors the beginning, so the video restarts before the brain registers completion. This silently doubles retention metrics.</li>
+                  <li><strong>Engagement Density:</strong> Viewers comment to guess the interior ("I bet it's chocolate," "Inside is lava"), or to suggest next objects. Each comment resets distribution momentum.</li>
+                  <li><strong>Cross-Platform Resilience:</strong> The absence of language or culture-specific context means the same clip can trend in Tokyo, Berlin, or São Paulo without translation.</li>
+              </ul>
+              <div class="media reveal"><img alt="Metrics chart" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/metrics1.png?raw=true" /></div>
+              <div class="callout reveal">Insight: Algorithms favor predictability. This format delivers identical watch patterns every time, a machine-readable signal of quality.</div>
+          </div>
+      </section>
+
+      <!-- PAGE 3: Format Anatomy -->
+      <section class="page" data-title="Format Anatomy">
+          <div class="card reveal">
+              <h2>3. Format Anatomy</h2>
+              <h3>3.1 The Core Sequence</h3>
+              <p>Every ASMR slicing video is built from a linear three-phase sequence: <strong>Setup → Slice → Reveal.</strong> Each phase performs a specific psychological function. Removing or extending one breaks the loop.</p>
+              <ol>
+                  <li><strong>Setup (0-2 seconds): The Tension Stage.</strong> A static frame. The knife is visible, held above or beside the object. No motion. No sound. Only anticipation. The goal here is tension through stillness, the calm before impact.</li>
+                  <li><strong>Slice (2-5 seconds): The Action Stage.</strong> The motion begins. The knife glides cleanly through the object. The movement must be continuous - no cuts, no jumps. The audience's satisfaction relies on visual integrity. Camera movement should be minimal; this is about precision, not drama.</li>
+                  <li><strong>Reveal (5-8 seconds): The Reward Stage.</strong> The object splits cleanly. The two halves drift apart slightly. The interior defies logic but satisfies curiosity. The shot pauses briefly, the stillness after resolution, then resets or loops back to frame one.</li>
+              </ol>
+              <div class="media reveal"><img alt="3 parts of a slicing video" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/3parts.png?raw=true" /></div>
+              <div class="callout reveal">Insight: A perfect loop erases the boundary between ending and beginning. The viewer's brain stays engaged beyond completion, doubling watch time.</div>
+              
+              <h3>3.2 Audio Dynamics</h3>
+              <p>Sound is the format's hidden engine. Remove it, and engagement collapses. The correct audio architecture follows a three-layer system:</p>
+              <ol>
+                  <li><strong>Base Layer - Silence or Ambient Air:</strong> Creates a sense of presence. Even silence must have texture. Subtle ambient hiss increases realism.</li>
+                  <li><strong>Primary Layer - The Slice:</strong> This is the focal sound. The moment of contact must align perfectly with the frame where the blade penetrates the object. Sound must match perceived material:
+                      <ul>
+                          <li>Fruit → Wet squish, soft tear</li>
+                          <li>Metal → Sharp snap, metallic glide</li>
+                          <li>Stone → Crunch or crumble</li>
+                          <li>Glass → High-pitched crack</li>
+                      </ul>
+                  </li>
+                  <li><strong>Reverb Layer - Micro Echo or Spatial Effect:</strong> Adds realism and physical depth. Avoid music. Music breaks immersion.</li>
+              </ol>
+
+              <h3>3.3 Captions and Text</h3>
+              <p>ASMR slicing is primarily nonverbal. Text overlays must be used with restraint. Recommended caption strategy:</p>
+              <ul>
+                  <li><strong>None</strong>, or a single line at most.</li>
+                  <li>Tone: neutral, observational, not performative.</li>
+                  <li>Example: <em>"What's inside?"</em></li>
+                  <li>Font: sans-serif, minimal, center-bottom placement.</li>
+              </ul>
+              <div class="callout reveal">Creator Note: If your visual and audio design are strong, text is redundant. Use it only when adding curiosity, never explanation.</div>
+
+              <h3>3.4 Duration Range</h3>
+              <p>Sweet spot: <strong>5-10 seconds.</strong></p>
+              <ul>
+                  <li>Under 5 seconds → risk of incompletion before curiosity peaks.</li>
+                  <li>Over 10 seconds → risk of viewer fatigue.</li>
+              </ul>
+              <p>For TikTok videos, group in sets of 10-12 clips, maintaining identical pacing to preserve rhythm.</p>
+              <div class="callout reveal">Insight: Consistency is addictive. Once the viewer understands the rhythm, they'll stay through the entire set waiting for one exceptional reveal.</div>
+
+              <h3>3.5 The Looping Principle</h3>
+              <p>A perfect ASMR slicing clip has no visible endpoint. It returns to its origin without cognitive disruption. <strong>Loop rule:</strong> The first and last frames must visually align. When exported, crop the end exactly one frame before full stop. This creates the illusion of endless continuation.</p>
+              <div class="callout reveal">Creator Note: A loop that feels infinite converts attention into hypnosis. That's not entertainment. That's retention engineering.</div>
+          </div>
+      </section>
+
+      <!-- PAGE 4: Tools & AI Stack -->
+      <section class="page" data-title="Tools & AI Stack">
+        <div class="card reveal">
+          <h2>4. Tools & AI Stack</h2>
+          <h3>4.1 The Role of the Stack</h3>
+          <p>The AI stack is not about quantity. It's about precision - choosing tools that map directly to your workflow with no redundancy. ASMR slicing content follows one of two pipelines:</p>
+          <ol>
+            <li><strong>Video-first workflow:</strong> AI generates the full motion clip.</li>
+            <li><strong>Image-first workflow:</strong> AI generates a still frame, which is animated in post-production.</li>
+          </ol>
+          <p>Both achieve near-identical results when executed with discipline. The choice depends on the creator's control preference and available tools.</p>
+          <div class="callout reveal">Insight: In this genre, technology is not your advantage, precision is. The fewer tools you rely on, the more consistent your results.</div>
+          
+          <h3>4.2 Core Video Generation Tools</h3>
+          <p>Several AI video tools can execute the ASMR slicing format, but one currently outperforms the rest for both simplicity and precision.</p>
+          <h4>1. Google Veo 3 (Recommended):</h4>
+          <ul>
+            <li>Seamlessly integrated into the native Gemini LLM workspace.</li>
+            <li>Generates photorealistic macro footage with precise motion tracking.</li>
+            <li>Auto-produces perfectly matched <strong>ASMR audio</strong>, eliminating the need for post-production sound layering.</li>
+            <li>Simple text-to-video prompting allows end-to-end generation within a single environment.</li>
+            <li>Ideal for short-form content (8 seconds) requiring exact audio-visual synchronization.</li>
+          </ul>
+          <h4>2. Sora (OpenAI):</h4>
+          <ul>
+            <li>High-fidelity cinematic realism and motion accuracy.</li>
+            <li>Best for detailed experimental projects or extended sequences.</li>
+            <li>Access remains limited, but performance quality is benchmark-level.</li>
+          </ul>
+          <h4>3. Runway Gen-2 and Pika Labs:</h4>
+          <ul>
+            <li>Proven, accessible options for creators without Veo 3 access.</li>
+            <li>Runway provides fast generation with loop-friendly output.</li>
+            <li>Pika Labs adds more dynamic camera motion and texture depth.</li>
+            <li>Both require separate sound design stages in post-production.</li>
+          </ul>
+          <div class="callout reveal">Insight: Use any tool for visuals, but Veo 3 removes 40% of total workflow friction by pairing visuals and sound natively. Time saved equals volume gained.</div>
+          <div class="callout reveal">Creator Note: Animation is no longer mandatory. With Veo 3, movement and audio realism are solved upstream.</div>
+          
+          <h3>4.3 Editing & Assembly Tools</h3>
+          <p>For final assembly, prioritize speed and consistency. The industry standard tool: <strong>CapCut.</strong></p>
+          <h4>Why CapCut dominates:</h4>
+          <ul>
+            <li>Mobile-first export presets for TikTok, Reels, and Shorts.</li>
+            <li>Built-in audio waveform visualization for synchronization.</li>
+            <li>Automatic color optimization for high-contrast objects.</li>
+            <li>Seamless looping features.</li>
+          </ul>
+          <h4>Workflow hierarchy:</h4>
+          <ol>
+            <li>Import AI-generated visual.</li>
+            <li>Add ASMR audio.</li>
+            <li>Align contact moment to sound peak.</li>
+            <li>Trim, loop, and export.</li>
+            <li>Post directly or render for compilation use.</li>
+          </ol>
+          <p>Alternative options: DaVinci Resolve, Premiere Pro.</p>
+          <div class="callout reveal">Creator Note: CapCut is the assembly line. Treat each export as one product unit, clean, repeatable, profitable.</div>
+          <div class="media reveal"><img alt="Tools stack" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/tools3.png?raw=true" /></div>
+        </div>
+      </section>
+
+       <!-- PAGE 5: Production Guide -->
+       <section class="page" data-title="Step-by-Step Production Guide">
+        <div class="card reveal">
+            <h2>5. Step-by-Step Production Guide</h2>
+            <h3>5.1 Phase One: Concept and Ideation</h3>
+            <p>Every ASMR slicing video begins with a single pairing: <strong>an object and a satisfying interior.</strong> The more absurd and sensory the contrast, the higher the curiosity response. Modern ideation is no longer manual, it's <strong>AI-assisted.</strong> Use ChatGPT or Gemini as your creative engine.</p>
+            <div class="prompt-box reveal">
+                <div class="prompt-head">
+                    <div class="prompt-title">Prompt for Idea Generation</div>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <div class="prompt-body"><pre>"Generate 20 high-contrast ASMR slicing video ideas. Each should describe an ordinary object being sliced to reveal a satisfying, visually striking interior. The result must feel surreal but believable, with the ultimate goal of viewer satisfaction. Format each idea as: [Object] → [Revealed Interior]."</pre></div>
+            </div>
+            <div class="prompt-box reveal">
+                <div class="prompt-head">
+                    <div class="prompt-title">Refinement Prompt</div>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <div class="prompt-body"><pre>"You are a cinematic Al art director specializing in macro ASMR slicing/cutting videos. From the previous list of "object→ revealed interior" ideas, select the five that would be the most visually satisfying for macro cinematic framing. For each chosen idea, expand it into a short one paragraph scene description for Al video generation. Each descriptions starts with "A hand holding a chefs knife slices trough..." and should include: - Object appearance and material texture (surface, color, reflectivity) - The revealed interior (material type, movement, color contrast) - Lighting setup (color temperature, light direction, reflections) - Environment or background (studio, abstract, nature, space, etc.) - Motion pacing and knife detail (speed, precision, pressure) - Atmosphere and mood (cold, ethereal, futuristic, organic, etc.) - Audio texture cues (wet, crisp, metallic, crunchy, smooth)"</pre></div>
+            </div>
+            <div class="callout reveal">Insight: You are not brainstorming; you are curating data. Al replaces randomness with scalable precision.</div>
+
+            <h3>5.2 Phase Two: Generating in Google Veo 3</h3>
+            <p>Veo 3 is the centerpiece of this system. It merges <strong>video synthesis</strong> and <strong>ASMR sound generation</strong> in a single process. This eliminates 60-70% of the post-production workload.</p>
+            <h4>Veo 3 Workflow:</h4>
+            <ol>
+                <li>Open Google Veo3 via your Gemini interface or standalone dashboard.</li>
+                <li>Paste one of your Gemini-generated scene prompts.</li>
+                <li>Enable "Auto Audio Generation" (default ON).</li>
+                <li>Run generation.</li>
+            </ol>
+            <div class="prompt-box reveal">
+              <div class="prompt-head">
+                  <div class="prompt-title">Veo 3 Video Prompt</div>
+                  <button class="copy-btn">Copy</button>
+              </div>
+              <div class="prompt-body"><pre>"Create a cinematic macro ASMR slicing video.
+Scene: [Insert one of the refined scene descriptions from Al here.]
+Requirements:
+- Duration: 8 seconds
+- Camera: fixed macro close-up, centered composition
+- Motion: smooth, continuous slice through the object with no interruptions
+- Audio: generate perfectly synchronized natural ASMR slicing sounds that match the material texture
+- No background music or text overlays
+- Style: photorealistic, high-contrast, studio-quality render"</pre></div>
+            </div>
+            <div class="media reveal" data-video-player>
+                <video playsinline preload="auto" src="https://github.com/Klaavoklis/asmrslicing-course-assets/raw/refs/heads/main/prompting.mp4"></video>
+                <div class="video-controls">
+                    <button class="control-btn" data-play-pause aria-label="Play/Pause"></button>
+                    <div class="progress-bar-container" data-progress-bar>
+                        <div class="video-progress-fill" data-progress-fill></div>
+                    </div>
+                    <button class="control-btn" data-mute aria-label="Mute/Unmute"></button>
+                </div>
+            </div>
+
+            <h3>5.3 Phase Three - Assembly in CapCut</h3>
+            <p>Even though Veo 3 outputs ready-to-post clips, CapCut remains essential for branding, loop optimization, and batching.</p>
+            <h4>CapCut Workflow:</h4>
+            <ol>
+                <li><strong>Import the Veo 3 clips.</strong> The audio will already be embedded and synchronized.</li>
+                <li><strong>Trim & Align.</strong> Adjust total duration to between 6-8 seconds. Ensure the knife makes contact at roughly 40-50% of total runtime.</li>
+                <li><strong>Loop Creation.</strong> Duplicate the final 0.3 seconds and crossfade to frame 1. This creates a seamless infinite loop.</li>
+                <li><strong>Optional Caption:</strong> Use 1 neutral line only, e.g., "What's inside this one?" - Font: Sans-serif, small, centered bottom.</li>
+                <li><strong>Export Settings:</strong> Format: MP4 (H.264 codec), Resolution: 2k, Frame Rate: 24fps</li>
+            </ol>
+            <div class="callout reveal">Insight: CapCut is no longer editing, it's packaging. You're not cutting videos; you're assembling proof of precision.</div>
+            <div class="media reveal" data-video-player>
+                <video playsinline preload="auto" src="https://github.com/Klaavoklis/asmrslicing-course-assets/raw/refs/heads/main/capcuttut.mp4"></video>
+                <div class="video-controls">
+                    <button class="control-btn" data-play-pause aria-label="Play/Pause"></button>
+                    <div class="progress-bar-container" data-progress-bar>
+                        <div class="video-progress-fill" data-progress-fill></div>
+                    </div>
+                    <button class="control-btn" data-mute aria-label="Mute/Unmute"></button>
+                </div>
+            </div>
+
+            <h3>5.4 Phase Four - Posting & Optimization</h3>
+            <p>Consistency is the signal algorithmic systems respect. You're not chasing virality, you're building <em>data rhythm.</em> Post your best videos in the evenings, when the user engagement is the highest.</p>
+            <h4>Posting Framework:</h4>
+            <ul>
+                <li>Platforms: TikTok, Reels, YouTube Shorts.</li>
+                <li>Frequency: 1 post per day minimum.</li>
+                <li>Caption: Focus on curiosity, not exposition.</li>
+                <li>Hashtags: #asmr #aiart #satisfying #aivideo #satisfying</li>
+            </ul>
+
+            <h3>5.5 Final Directive - The Loop of Mastery</h3>
+            <p>Once this system runs, you've engineered a repeatable attention engine. Your workflow becomes a living experiment: <strong>Generate → Render → Assemble → Publish → Analyze → Refine.</strong> The faster you close that loop, the faster you compound results.</p>
+        </div>
+    </section>
+
+    <!-- PAGE 6: Monetization Path -->
+    <section class="page" data-title="Monetization Path">
+        <div class="card reveal">
+            <h2>6. Monetization Path</h2>
+            <h3>6.1 Core Principle - Monetization Follows Retention</h3>
+            <p>In short-form ecosystems, money follows watch time. Retention signals trust. Trust fuels algorithmic reach. Reach enables monetization, directly or indirectly. Your first objective is not to earn. It's to dominate retention metrics. Everything else: ads, deals, affiliates, builds on that signal.</p>
+            <div class="callout reveal">Insight: Shortform platforms will do anything to keep their user scrolling. If you are the one keeping them scrolling, they are ready to pay.</div>
+            <div class="media reveal"><img alt="Earnings chart" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/earnings.png?raw=true" /></div>
+
+            <h3>6.2 Stage One - Organic Growth</h3>
+            <p>Focus: Exposure and credibility. Output: Viral consistency.</p>
+            <ul>
+                <li>Post daily on TikTok, Reels, and Shorts.</li>
+                <li>Recycle identical clips across all three platforms.</li>
+                <li>Optimize captions for curiosity, not keywords.</li>
+                <li>Use a neutral brand handle (e.g., @slicefactory, @clean.cuts, @oddlysliced).</li>
+            </ul>
+            <p><strong>Goal:</strong> Build a profile that becomes a recognizable "satisfaction" brand. This account is your proof of concept and portfolio. It converts attention into audience familiarity.</p>
+            <div class="action-step reveal"><span class="label">Action Step</span>Deliverable: 30 videos published across 30 consecutive days. Evaluation metric: Minimum of 3 videos surpassing 100k views.</div>
+            <div class="media reveal"><img alt="Views chart" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/views.png?raw=true" /></div>
+
+            <h3>6.3 Stage Two - YouTube Automation</h3>
+            <p>Once short-form content performs consistently, shift into long-form compilations. <strong>Why YouTube:</strong> Long-term discoverability, High RPM (Revenue per Mille), Monetization through AdSense.</p>
+            <h4>Method:</h4>
+            <ol>
+                <li>Collect your top-performing short-form clips.</li>
+                <li>Assemble 10-15 per compilation using CapCut or Premiere.</li>
+                <li>Title examples: "Most Satisfying ASMR Slices Vol. 1", "15 Impossible Objects Cut in Half (AI Edition)"</li>
+                <li>Add minimal intro/outro for branding.</li>
+                <li>Upload in 1080p at 24fps for cinematic effect.</li>
+            </ol>
+            <p>Once monetized, these compilations generate <strong>passive recurring income.</strong></p>
+
+            <h3>6.4 Stage Three - Prompt Pack Reselling</h3>
+            <p>Once your visuals perform consistently, your prompts become digital assets.</p>
+            <h4>Productization Process:</h4>
+            <ol>
+                <li>Select your top 10-15 successful video generation prompts.</li>
+                <li>Package them as a downloadable "ASMR Slice Prompt Pack."</li>
+                <li>Include example outputs, sound recommendations, and lighting notes.</li>
+                <li>Sell via Gumroad or Whop.</li>
+            </ol>
+            <div class="media reveal"><img alt="Gumroad and Whop logos" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/gumwhop.png?raw=true" /></div>
+            <p>Promote these using your viral videos, comment sections or pinned replies.</p>
+            <div class="callout reveal">Creator Note: You're not just selling prompts. You're selling shortcuts to virality.</div>
+            
+            <h3>6.5 Long-Term Compounding</h3>
+            <p>Viral trends fade. Systems compound. The ASMR slicing model provides a <em>foundational loop</em> for ongoing monetization: <strong>Attention → Conversion → Ownership → Reinvention</strong>. Each cycle builds your infrastructure. When the format shifts (e.g., crushing, melting, cleaning), you carry over both audience and authority. The creator who owns the <em>system</em> survives the death of any single trend.</p>
+            <div class="callout reveal">Creator Note: You're not chasing trends, you're extracting their blueprints. That's how media operators are born.</div>
+        </div>
+    </section>
+
+     <!-- PAGE 7: Scalability & Variations -->
+     <section class="page" data-title="Scalability & Variations">
+        <div class="card reveal">
+            <h2>7. Scalability & Variations</h2>
+            <h3>7.1 The Rule of Controlled Mutation</h3>
+            <p>No format remains fresh forever. Saturation begins the moment replication becomes easy. The solution is controlled mutation, evolve the action while preserving the underlying <em>reward loop.</em> In ASMR slicing, that loop is: <strong>Anticipation → Sensory Payoff→ Loop Replay</strong>. As long as those three steps remain intact, the form can mutate infinitely.</p>
+            <div class="callout reveal">Insight: Evolution doesn't replace the format. It disguises it.</div>
+
+            <h3>7.2 Action Variations - Beyond the Slice</h3>
+            <p>The audience responds to <em>transformation</em>, not slicing specifically. Slicing is one delivery method. Below are parallel actions that trigger the same sensory pathways:</p>
+            <ul>
+                <li><strong>Crushing:</strong> Hydraulic press or mechanical compression of surreal objects</li>
+                <li><strong>Melting:</strong> Torch or heat exposure reveals liquid cores</li>
+                <li><strong>Freezing:</strong> Objects crystallize or shatter from cold</li>
+                <li><strong>Pressure Washing:</strong> Cleaning reveals hidden surfaces</li>
+                <li><strong>Peeling:</strong> Layers removed to reveal different core</li>
+                <li><strong>Splitting (Reverse):</strong> Two halves join seamlessly</li>
+            </ul>
+            <p>Each variation activates identical retention behavior through new visual language.</p>
+            <div class="callout reveal">Creator Note: The audience doesn't need a knife. They need closure.</div>
+
+            <h3>7.3 Niche Down for Longevity</h3>
+            <p>One account, one niche, one content style. As the general format crowds, niching increases relevance and survival. Target micro-communities that already value precision and repetition.</p>
+            <div class="callout reveal">Insight: Niche formats trade virality for loyalty. Loyalty compounds slower but lasts longer.</div>
+           
+            <h3>7.5 Community Leverage - The Network Effect</h3>
+            <p>As the ecosystem grows, bring other creators into your orbit. Encourage collaboration around your core format.</p>
+            <h4>Collaboration Models:</h4>
+            <ul>
+                <li>Prompt swaps (exchange top-performing combinations).</li>
+                <li>Co-branded compilation videos.</li>
+                <li>Shared libraries of ASMR sounds.</li>
+                <li>Affiliate deals for prompt pack sales.</li>
+            </ul>
+            <p>Network strength compounds growth exponentially, each collaborator amplifies the reach of all others.</p>
+            <div class="callout reveal">Creator Note: When others start copying your structure instead of your content, you've reached architecture-level influence.</div>
+
+            <h3>7.7 Summary of Scalability Principles</h3>
+            <ol>
+                <li><strong>Mutate the action, never the reward.</strong></li>
+                <li><strong>Niche down before the crowd arrives.</strong></li>
+                <li><strong>Automate repetition.</strong></li>
+                <li><strong>Stack processes, not platforms.</strong></li>
+                <li><strong>Build networks, not followers.</strong></li>
+            </ol>
+            <div class="media reveal"><img alt="Scalability principles" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/principles.png?raw=true" /></div>
+            <p><strong>The system survives as long as curiosity remains unsatisfied.</strong> Your job is to feed that curiosity faster than others can imitate it.</p>
+            <div class="callout reveal">Insight: Trends die when creators run out of variations. Operators don't run out, they pivot.</div>
+        </div>
+    </section>
+
+    <!-- PAGE 8: Risk & Saturation Warning -->
+    <section class="page" data-title="Risk & Saturation Warning">
+        <div class="card reveal">
+            <h2>8. Risk & Saturation Warning</h2>
+            <h3>8.1 The Lifecycle of Every Format</h3>
+            <p>Every viral format follows the same predictable lifecycle:</p>
+            <ol>
+                <li><strong>Discovery:</strong> Early creators test the concept. High novelty, low competition.</li>
+                <li><strong>Acceleration:</strong> Engagement spikes. Replication begins.</li>
+                <li><strong>Peak:</strong> Mass exposure. Algorithms push aggressively.</li>
+                <li><strong>Commoditization:</strong> Clones flood the feed. Novelty declines.</li>
+                <li><strong>Decay:</strong> Audience fatigue. Engagement-to-view ratio drops.</li>
+            </ol>
+            <div class="media reveal"><img alt="Format lifecycle chart" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/chart.png?raw=true" /></div>
+            <p>ASMR slicing is currently in late-stage <strong>Acceleration early Peak.</strong> This means the next 2-3 months will determine whether you dominate or drown.</p>
+            <div class="callout reveal">Insight: Early adopters make the wave. Late adopters drown in it.</div>
+
+            <h3>8.2 Saturation Signals to Monitor</h3>
+            <p>Monitor these three metrics weekly. They reveal saturation before the algorithm does:</p>
+            <ul>
+                <li><strong>View-to-Like Ratio:</strong> Audience interest per impression</li>
+                <li><strong>Average Watch Duration:</strong> Completion strength</li>
+                <li><strong>Comment Ratio:</strong> Emotional engagement per view</li>
+            </ul>
+            <p>When all three degrade simultaneously, the format has entered <strong>content fatigue.</strong> It doesn't mean failure, it means transition.</p>
+            <div class="action-step reveal"><span class="label">Action Step</span>Deliverable: Weekly trend health report across your top 10 videos. Evaluation metric: Maintain or increase all three engagement indicators.</div>
+
+            <h3>8.3 Why Fatigue Happens</h3>
+            <p>Fatigue isn't caused by the action. It's caused by <em>predictability.</em> Once viewers can anticipate the reveal before it happens, the curiosity loop collapses. They stop watching, not because it's bad, but because it's <em>complete.</em> Novelty decay is an inevitable side effect of viral success.</p>
+            <div class="callout reveal">Insight: Every trend dies of familiarity. Your job is to disrupt the prediction engine.</div>
+
+            <h3>8.4 Defensive Strategies - Maintaining Freshness</h3>
+            <p>Three levers keep your system alive when saturation begins:</p>
+            <ol>
+                <li><strong>Context Shifts:</strong> Change the visual environment, not the action. Example: Slice under water, in zero gravity, on lava rock, in a lab.</li>
+                <li><strong>Sensory Variation:</strong> Introduce new materials, textures, or soundscapes. Example: brittle glass, soft foam, metallic silk, frozen mist.</li>
+                <li><strong>Concept Hybrids:</strong> Merge formats (slicing + melting, slicing + peeling).</li>
+            </ol>
+
+            <h3>8.8 Final Directive - Operator Mindset</h3>
+            <p>Slicing is a tactic. Attention is the asset. You are not in the video business — you are in the <strong>attention manufacturing business.</strong> Your strategy moving forward:</p>
+            <p style="text-align:center; font-size: 1.2em; font-weight: bold; margin-top: 20px;">Anticipate → Adapt→ Automate → Amplify</p>
+            <div class="media reveal"><img alt="Anticipate, Adapt, Automate, Amplify" src="https://github.com/Klaavoklis/asmrslicing-course-assets/blob/main/aaaa.png?raw=true" /></div>
+            <p>The format is finite. The mindset is permanent.</p>
+            <div class="callout reveal">Creator Note: Formats come and go. Operators stay.</div>
+
+        </div>
+    </section>
+
+    </div>
+  </main>
+
+  <!-- Navigation -->
+  <div class="nav-rail" id="navRail">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button class="btn" id="prevBtn" aria-label="Previous Page">← Prev</button>
+      </div>
+      <div class="pager" id="pager" aria-live="polite">Page 1 / 8</div>
+      <div class="nav-right">
+        <button class="btn" id="nextBtn" aria-label="Next Page">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+      // Elements
+      const welcomeScreen = $('#welcome');
+      const startBtn = $('#startBtn');
+      const progressWrap = $('#progressWrap');
+      const progressFill = $('#progressFill');
+      const progressText = $('#progressText');
+      const pagesContainer = $('#pages');
+      const pages = $$('.page', pagesContainer);
+      const navRail = $('#navRail');
+      const prevBtn = $('#prevBtn');
+      const nextBtn = $('#nextBtn');
+      const pager = $('#pager');
+      
+      // Video Player Elements
+      const bgVideo = $('#bgVideo');
+
+      // SVG Icons for Video Controls
+      const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>`;
+      const pauseIcon = `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>`;
+      const muteIcon = `<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path></svg>`;
+      const unmuteIcon = `<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg>`;
+
+      let currentPageIndex = 0;
+      const totalPages = pages.length;
+
+      // Generic Video Player Logic
+      function setupVideoPlayer(playerContainer) {
+        const video = $('video', playerContainer);
+        const playPauseBtn = $('[data-play-pause]', playerContainer);
+        const muteBtn = $('[data-mute]', playerContainer);
+        const progressFill = $('[data-progress-fill]', playerContainer);
+        const progressBar = $('[data-progress-bar]', playerContainer);
+
+        if (!video) return;
+
+        function togglePlay() {
+            playerContainer.classList.add('video-active');
+            if (video.paused || video.ended) {
+                video.play();
+                if (video.id !== 'mainVideo') { // Ensure audio plays for in-page videos on first interaction
+                    video.muted = false;
+                    muteBtn.innerHTML = unmuteIcon;
+                }
+                playPauseBtn.innerHTML = pauseIcon;
+                if (video.id === 'mainVideo') bgVideo.play();
+            } else {
+                video.pause();
+                playPauseBtn.innerHTML = playIcon;
+                if (video.id === 'mainVideo') bgVideo.pause();
+            }
+        }
+
+        function toggleMute() {
+            video.muted = !video.muted;
+            muteBtn.innerHTML = video.muted ? muteIcon : unmuteIcon;
+        }
+
+        function updateProgress() {
+            if (video.duration) {
+                const percent = (video.currentTime / video.duration) * 100;
+                progressFill.style.width = `${percent}%`;
+            }
+        }
+
+        function seek(e) {
+            const rect = progressBar.getBoundingClientRect();
+            const percent = Math.min(Math.max(0, e.clientX - rect.left), rect.width) / rect.width;
+            video.currentTime = percent * video.duration;
+        }
+
+        // Initial state
+        video.pause();
+        playPauseBtn.innerHTML = playIcon;
+        // Mute all videos initially except the main one which has its own logic
+        if (video.id !== 'mainVideo') {
+            video.muted = true;
+        }
+        muteBtn.innerHTML = video.muted ? muteIcon : unmuteIcon;
+        
+        // Event Listeners
+        playPauseBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+        muteBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMute(); });
+        playerContainer.addEventListener('click', togglePlay);
+        video.addEventListener('timeupdate', updateProgress);
+        progressBar.addEventListener('click', seek);
+      }
+
+      $$('[data-video-player]').forEach(setupVideoPlayer);
+
+      function updateUI(index) {
+        // Update progress bar
+        const percent = Math.round(((index + 1) / totalPages) * 100);
+        progressFill.style.width = `${percent}%`;
+        progressText.textContent = `${percent}% complete`;
+        
+        // Update pager
+        pager.textContent = `Page ${index + 1} / ${totalPages}`;
+
+        // Update page visibility
+        pages.forEach((page, i) => {
+          page.classList.toggle('active', i === index);
+        });
+        
+        // Update document title
+        const currentTitle = pages[index].dataset.title || 'ASMR Blueprint';
+        document.title = `${currentTitle} — Trend Blueprint`;
+
+        // Update nav button states
+        prevBtn.disabled = index === 0;
+
+        if (index === totalPages - 1) {
+            nextBtn.textContent = 'Finish Blueprint';
+            nextBtn.setAttribute('aria-label', 'Finish Blueprint');
+        } else {
+            nextBtn.textContent = 'Next →';
+            nextBtn.setAttribute('aria-label', 'Next Page');
+        }
+        nextBtn.disabled = false;
+
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Trigger reveal animations for the new page
+        $$('.reveal', pages[index]).forEach(el => {
+            // Re-observe elements on the current page to re-trigger animations if needed
+            io.observe(el);
+        });
+      }
+
+      function startBlueprint() {
+        welcomeScreen.style.display = 'none';
+        progressWrap.style.display = 'flex';
+        pagesContainer.style.display = 'block';
+        navRail.style.display = 'block';
+        updateUI(0);
+      }
+
+      function finishBlueprint() {
+        welcomeScreen.style.display = 'grid';
+        progressWrap.style.display = 'none';
+        pagesContainer.style.display = 'none';
+        navRail.style.display = 'none';
+        
+        const mainVideo = $('#mainVideo');
+        if (mainVideo) {
+            mainVideo.pause();
+            mainVideo.currentTime = 0;
+        }
+        if (bgVideo) {
+            bgVideo.pause();
+            bgVideo.currentTime = 0;
+        }
+        currentPageIndex = 0;
+      }
+
+      // Event Listeners
+      startBtn.addEventListener('click', startBlueprint);
+      prevBtn.addEventListener('click', () => {
+        if (currentPageIndex > 0) {
+          currentPageIndex--;
+          updateUI(currentPageIndex);
+        }
+      });
+      nextBtn.addEventListener('click', () => {
+        if (currentPageIndex < totalPages - 1) {
+          currentPageIndex++;
+          updateUI(currentPageIndex);
+        } else {
+          finishBlueprint();
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (pagesContainer.style.display === 'none') return;
+        if (e.key === 'ArrowRight' && currentPageIndex < totalPages - 1) {
+          nextBtn.click();
+        }
+        if (e.key === 'ArrowLeft' && currentPageIndex > 0) {
+          prevBtn.click();
+        }
+      });
+
+      // Reveal-on-scroll animations
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target); // Stop observing once it's visible
+          }
+        });
+      }, { threshold: 0.1 });
+
+      $$('.reveal').forEach(el => io.observe(el));
+
+      // Copy Button Logic
+      $$('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const promptBox = btn.closest('.prompt-box');
+          const pre = $('pre', promptBox);
+          if (pre) {
+            const textToCopy = pre.innerText;
+            
+            const textArea = document.createElement('textarea');
+            textArea.value = textToCopy;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+              document.execCommand('copy');
+              btn.textContent = 'Copied!';
+              setTimeout(() => {
+                btn.textContent = 'Copy';
+              }, 2000);
+            } catch (err) {
+              console.error('Failed to copy text: ', err);
+              btn.textContent = 'Error';
+            }
+            document.body.removeChild(textArea);
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
+
